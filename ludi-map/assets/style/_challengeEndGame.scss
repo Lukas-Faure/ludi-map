@@ -1,0 +1,194 @@
+/* Styles globaux */
+.challengeEndGame {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--backgroundColor);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+
+    .main {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100%;
+        flex-direction: column; 
+    }
+
+    /* Titre de résultat */
+    .result-header {
+        margin-bottom: 20px;
+        text-align: center;
+
+        .result-title {
+            font-size: 32px;
+            font-weight: bold;
+            color: var(--fontColor);
+            background-color: var(--secondarybackgroundColor);
+            padding: 15px;
+            border-radius: 5px;
+            width: 80vw; 
+            margin: 0 auto; 
+            text-align: center; 
+        }
+        
+    }
+
+    /* Section du score */
+    .score-section {
+        margin: 30px 0;
+        flex-grow: 1; 
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .circle-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-bottom: 15px;
+    }
+
+    .circle {
+        width: 120px;
+        height: 120px;
+        border: 4px solid var(--borderSeparate);
+        border-radius: 50%;
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-size: 182%;
+        background-position: center;
+        background-repeat: no-repeat;
+    }
+    
+
+    strong {
+        font-weight: bold;
+    }
+    
+
+    .score-text {
+        font-size: 18px;
+        color: var(--fontColor);
+        margin: 10px 0;
+    }
+
+    .total-points {
+        font-size: 24px;
+        font-weight: bold;
+        color: var(--fontColor);
+        margin: 15px 0;
+    }
+
+    .average-distance {
+        font-size: 16px;
+        color: var(--fontColor);
+    }
+
+    /* Boutons */
+    .buttons-section {
+        margin: 30px 0;
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+
+        .main-button {
+            background-color: var(--secondarybackgroundColor);
+            border: 1px solid var(--borderSeparate);
+            border-radius: 5px;
+            padding: 12px 25px;
+            font-size: 16px;
+            color: var(--fontColor);
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+
+            &:hover {
+                background-color: var(--secondarybackgroundColor);
+            }
+        }
+    }
+
+    /* Section des détails */
+    .details-section {
+        margin-top: 20px;
+        text-align: center;
+    
+        .details-link {
+            font-size: 14px;
+            color: var(--fontColor);
+            text-decoration: none;
+            font-weight: bold;
+            margin-right: 5px;
+    
+            &:hover {
+                text-decoration: underline;
+            }
+        }
+    
+        .details-arrow {
+            font-size: 40px; 
+            color: var(--fontColor);
+            display: block; 
+            margin-top: 10px; 
+        }
+    }
+    
+    /* Section cachée par défaut */
+    .additional-info {
+        color: var(--fontColor);
+        margin: 15px;
+        opacity: 0;
+        max-height: 0;
+        overflow: hidden;
+        transition: opacity 0.5s ease, max-height 0.5s ease;
+    }
+
+    /* Lorsque visible */
+    .additional-info.show {
+        opacity: 1;
+        max-height: 1000px; /* Ajustez cette valeur si nécessaire */
+        overflow: visible;
+    }
+    
+    .title-more-info {
+        font-size: 32px;
+        font-weight: bold;
+        color: var(--fontColor);
+        background-color: var(--secondarybackgroundColor);
+        padding: 15px;
+        border-radius: 5px;
+        width: 80vw; 
+        margin: 0 auto; 
+        text-align: center;
+    }
+    
+    .resultInfo {
+        background-color: var(--secondarybackgroundColor);
+        margin: 15px auto; 
+        padding: 15px;
+        border-radius: 15px;
+        width: 35vw; 
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    
+    .label {
+        flex: 1;
+        text-align: left;
+    }
+    
+    .value {
+        text-align: right;
+        font-weight: bold;
+    }
+    
+}

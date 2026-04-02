@@ -1,0 +1,288 @@
+@use "sass:math";
+
+@function rem($pixels) {
+
+    @if math.is-unitless($pixels) {
+
+        @return math.div($pixels, 16) + rem;
+
+    } @else {
+
+        @error "Don't use units when using the rem() function, only numbers.";
+    }
+}
+
+@mixin for-phone-only {
+    @media (max-width: rem(599)) { @content; }
+}
+@mixin for-tablet-portrait-up {
+    @media (min-width: rem(600)) { @content; }
+}
+@mixin for-tablet-landscape-up {
+    @media (min-width: rem(900)) { @content; }
+}
+@mixin for-hd-desktop-up {
+    @media (min-width: rem(1200)) { @content; }
+}
+@mixin for-fhd-desktop-up {
+    @media (min-width: rem(1800)) { @content; }
+}
+@mixin for-qhd-desktop-up {
+    @media (min-width: rem(2300)) { @content; }
+}
+
+@font-face {
+    font-family: Inter;
+    src: url("../fonts/Inter/Inter-VariableFont_opsz,wght.ttf");
+}
+
+@font-face {
+    font-family: Nunito;
+    src: url("../fonts/Nunito/Nunito-VariableFont_wght.ttf");
+}
+
+
+$headerHeight: rem(60);
+$footerHeight: rem(60);
+
+// Color variables
+
+@mixin lightTheme {
+    // Global
+    --fontColor: black;
+    --secondaryFontColor: #636363;
+    --backgroundColor: whitesmoke;
+    --secondarybackgroundColor: #d9d9d9;
+
+    // Buttons
+    --buttonColor: #fdaf08;
+    --buttonHoverColor: #d59706;
+    --buttonSelectedColor: #21b4fd;
+
+    // Specific buttons
+    --confirmButton:#6FCF97;
+    --exitButton:#DC5539;
+
+    // Others
+    --titleBackgroundColor: #80B3C4;
+    --textBackgroundColorOnMap: rgb(245 245 245 / .4);
+    --borderSeparate: #565657;
+    --filtrecolor: rgba(0 0 0 / .1);
+}
+
+@mixin darkTheme {
+    // Global
+    --fontColor:whitesmoke;
+    --secondaryFontColor: #a7a6a6;
+    --backgroundColor: #28282B;
+    --secondarybackgroundColor: #565657;    
+
+    // Buttons
+    --buttonColor: #c56f04;
+    --buttonHoverColor: #9d5702;
+    --buttonSelectedColor: #1194bd;
+
+    // Specific buttons
+    --confirmButton:#6FCF97;
+    --exitButton:#B22222;
+    
+    // Other
+    --titleBackgroundColor: #005F73;
+    --textBackgroundColorOnMap: rgb(40 40 43 / .4);
+    --borderSeparate: #565657;
+    --filtrecolor: rgba(0 0 0 / .3);
+}
+
+:root {
+    // Font variables
+    --display-large-bold-font-family: Nunito, Inter, Arial, Helvetica, sans-serif;
+    // min: 60px at 360px, max: 130px at 1900px
+    --display-large-bold-font-size: clamp(3.75rem, 4.545vw + 2.728rem, 8.125rem);
+    --display-large-bold-line-height: 1.2;
+    --display-large-bold-font-weight: bold;
+
+    // min: 32px at 600px, max: 58px at 2300px
+    --display-medium-bold-font-size: clamp(2rem, 1.53vw + 1.426rem, 3.625rem);
+    --display-medium-bold-line-height: 1.2;
+    --display-medium-bold-font-weight: bold;
+
+    // min: 28px at 600px, max: 42px at 1800px
+    --display-small-bold-font-size: clamp(1.75rem, 1.166vw + 1.313rem, 2.625rem);
+    --display-small-bold-line-height: 1.2;
+    --display-small-bold-font-weight: bold;
+
+    // size: 32px
+    --heading-large-bold-font-size: 2rem;
+    --heading-large-bold-line-height: 1.2;
+    --heading-large-bold-font-weight: bold;
+
+    // size: 26px
+    --heading-medium-bold-font-size: 1.625rem;
+    --heading-medium-bold-line-height: 1.2;
+    --heading-medium-bold-font-weight: bold;
+
+    // size: 20px
+    --heading-small-font-size: 1.25rem;
+    --heading-small-line-height: 1.4;
+    --heading-small-font-weight: normal;
+
+    // for bold font
+    --heading-small-bold-font-weight: bold;
+
+    // size: 16px
+    --body-medium-font-size: 1rem;
+    --body-medium-line-height: 1.6;
+    --body-medium-font-weight: normal;
+
+    // size: 16px
+    --label-large-font-size: 1rem;
+    --label-large-line-height: normal;
+    --label-large-font-weight: normal;
+
+    // size: 12px
+    --label-small-bold-font-size: .75rem;
+    --label-small-bold-line-height: normal;
+    --label-small-bold-font-weight: bold;
+
+    @include for-phone-only {
+
+        // size: 28px
+        --heading-large-bold-font-size: 1.75rem;
+        
+        // size: 22px
+        --heading-medium-bold-font-size: 1.375rem;
+        --heading-medium-bold-line-height: 1.4;
+
+        // size: 18px
+        --heading-small-font-size: 1.125rem;
+
+        // size: 14px
+        --body-medium-font-size: .875rem;
+    }
+
+    @include for-hd-desktop-up {
+
+        // size: 36px
+        --heading-large-bold-font-size: 2.25rem;
+
+        // size: 28px
+        --heading-medium-bold-font-size: 1.75rem;
+
+        // size: 22px
+        --heading-small-font-size: 1.375rem;
+
+        // size: 18px
+        --body-medium-font-size: 1.125rem;
+    }
+
+    @include for-fhd-desktop-up {
+
+        // size: 36px
+        --heading-large-bold-font-size: 2.25rem;
+
+        // size: 28px
+        --heading-medium-bold-font-size: 1.75rem;
+
+        // size: 22px
+        --heading-small-font-size: 1.375rem;
+
+        // size: 18px
+        --body-medium-font-size: 1.125rem;
+    }
+
+    @include for-qhd-desktop-up {
+
+    }
+
+    // Import light color variables by default
+    @include lightTheme;
+}
+
+// Override with dark color variables if user has a dark theme
+@media (prefers-color-scheme: dark) {
+    :root {
+        @include darkTheme;
+    }
+}
+
+// Override with light color variables if user chosed light theme
+[theme="light"] {
+    color-scheme: only light;
+    @include lightTheme;
+}
+
+[theme="dark"] {
+    color-scheme: only dark;
+    @include darkTheme;
+}
+
+// Font mixins
+
+// Display
+
+@mixin display-large-bold {
+    font-family: var(--display-large-bold-font-family);
+    font-size: var(--display-large-bold-font-size);
+    line-height: var(--display-large-bold-line-height);
+    font-weight: var(--display-large-bold-font-weight);
+}
+
+@mixin display-medium-bold {
+    font-size: var(--display-medium-bold-font-size);
+    line-height: var(--display-medium-bold-line-height);
+    font-weight: var(--display-medium-bold-font-weight);
+}
+
+@mixin display-small-bold {
+    font-size: var(--display-small-bold-font-size);
+    line-height: var(--display-small-bold-line-height);
+    font-weight: var(--display-small-bold-font-weight);
+}
+
+// Heading
+
+@mixin heading-large-bold {
+    font-size: var(--heading-large-bold-font-size);
+    line-height: var(--heading-large-bold-line-height);
+    font-weight: var(--heading-large-bold-font-weight);
+}
+
+@mixin heading-medium-bold {
+    font-size: var(--heading-medium-bold-font-size);
+    line-height: var(--heading-medium-bold-line-height);
+    font-weight: var(--heading-medium-bold-font-weight);
+}
+
+@mixin heading-small-bold {
+    font-size: var(--heading-small-font-size);
+    line-height: var(--heading-small-line-height);
+    font-weight: var(--heading-small-bold-font-weight);
+}
+
+@mixin heading-small {
+    font-size: var(--heading-small-font-size);
+    line-height: var(--heading-small-line-height);
+    font-weight: var(--heading-small-font-weight);
+}
+
+// Body
+
+@mixin body-medium {
+    font-size: var(--body-medium-font-size);
+    line-height: var(--body-medium-line-height);
+    font-weight: var(--body-medium-font-weight);
+}
+
+// Label
+
+@mixin label-large {
+    font-size: var(--label-large-font-size);
+    line-height: var(--label-large-line-height);
+    font-weight: var(--label-large-font-weight);
+}
+
+@mixin label-small-bold {
+    font-size: var(--label-small-bold-font-size);
+    line-height: var(--label-small-bold-line-height);
+    font-weight: var(--label-small-bold-font-weight);
+}

@@ -1,0 +1,98 @@
+@use "_global" as *;
+
+main.infosMonument {
+    height: calc(100svh - $headerHeight - $footerHeight);
+    overflow: scroll;
+    padding: 0 min(8vw, rem(100));
+
+    .main {
+      padding: 25px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      align-items: center;
+      justify-content: flex-start;
+      align-self: stretch;
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .conteneur-image-texte {
+      display: flex;
+      flex-direction: row; 
+      align-items: flex-start;
+      gap: 20px; 
+      width: 100%;
+      justify-content: flex-start; 
+      max-width: 1300px; 
+      margin: 0 auto; 
+      padding: 0 15px; 
+      box-sizing: border-box; 
+      flex-grow: 1;
+    }
+    
+    .image {
+      border: 3px solid var(--borderSeparate);
+      border-radius: 15px;
+      width: 350px;
+      position: relative;
+      overflow: hidden;
+      text-align: center; 
+    }
+    
+    .image img {
+      width: 100%;
+      height: 350px;
+      object-fit: cover;
+    }
+    
+    .decouverte {
+      color: var(--fontColor);
+      margin-top: 10px; 
+      font-size: 1rem;
+      color: #333;
+      font-weight: bold;
+      text-align: center; 
+    }
+    
+    
+    strong {
+      font-weight: bold;
+    }
+    
+    .conteneur-du-texte {
+      background: var(--backgroundColor);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: flex-start;
+      justify-content: flex-start;
+      width: calc(100% - 370px); 
+      max-width: 800px; 
+      height: auto;
+      position: relative;
+      padding: 10px;
+      overflow: visible;
+      box-sizing: border-box; 
+    }
+  
+    .text {
+      color: var(--fontColor);
+      text-align: justify; 
+      @include heading-small;
+      position: relative;
+      width: 100%;
+      white-space: normal;
+      word-wrap: break-word; 
+    }
+
+    a {
+      color: var(--buttonColor);
+    }
+
+    a:hover {
+      color: var(--buttonHoverColor);
+      text-decoration: underline;
+    }
+}

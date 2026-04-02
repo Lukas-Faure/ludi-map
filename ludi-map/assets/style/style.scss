@@ -1,0 +1,269 @@
+@use "global" as *;
+@use "accountPictures";
+@use "accountSettings";
+@use "accountStats";
+@use "challengeEndGame";
+@use "error";
+@use "footer";
+@use "game";
+@use "gamemode";
+@use "header";
+@use "historyEndGame";
+@use "historySimilarMonumentQuit";
+@use "historySimilarMonumentReplay";
+@use "home";
+@use "login";
+@use "register";
+@use "settings";
+@use "quitGame";
+@use "monumentList";
+@use "privacyPolicy";
+@use "infosMonument";
+@use "deleteAccount";
+
+
+
+:root {
+    // Famille de police
+    font-family: Inter, Arial, Helvetica, sans-serif;
+
+    // Autre
+    scroll-behavior: smooth;
+    scroll-padding-top: $headerHeight;
+    color-scheme: light dark;
+}
+
+// Règles de styles globales
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    transition: all .2s;
+}
+
+* {
+    padding: 0;
+    margin: 0;
+    font: inherit;
+}
+
+img, picture, svg, video {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    text-decoration: none;
+    color: var(--fontColor);
+}
+
+button {
+    border: 0;
+    cursor: pointer;
+}
+
+li {
+    list-style: none;
+}
+
+.button {
+    background-color: var(--buttonColor);
+    cursor: pointer;
+
+    &:hover:not(.masquer label, :has(> input:checked), .active) {
+      background-color: var(--buttonHoverColor);
+    }
+
+    &:has(> input:checked) {
+      background-color: var(--buttonSelectedColor);
+    }
+
+    &.active {
+        background-color: var(--buttonSelectedColor);
+    }
+}
+
+// Debug
+* {
+    //outline: 1px solid limegreen !important;
+    //background: rgba(100, 100, 100, 0.1) !important;
+}
+
+body {
+    //font-size: var(--body-font-size);
+    color: var(--fontColor);
+    background-color: var(--backgroundColor);
+    &.loading {
+        visibility: hidden;
+    }
+}
+
+// Règles de styles spécifiques communes à plusieurs pages
+
+body:has(header) > main {
+    margin-top: $headerHeight;
+}
+
+.comming-soon {
+    background-color: var(--buttonColor);
+    pointer-events: none;
+}
+
+.login,
+.register,
+.accountSettings {
+
+    #retourEmail, #retourMotDePasseSecondaire {
+        display: flex;
+        position: absolute;
+        top: calc(100% + .4em);
+        justify-content: center;
+        align-items: center;
+        gap: .3em;
+        width: 110%;
+        font-size: calc(var(--body-medium-font-size) - rem(2));
+    
+        img {
+            height: 0.9em;
+            width: 0.9em;
+        }
+    }
+    
+    #retourMotDePasse {
+        display: flex;
+        justify-content: center;
+        padding: 0 .75em;
+        font-size: calc(var(--body-medium-font-size) - rem(2));
+
+        img {
+            height: .9em;
+            width: .9em;
+        }
+
+        li {
+            display: flex;
+            align-items: center;
+            gap: .3em;
+        }
+    }
+
+    .fieldsetsContainer {
+        display: flex;
+        flex-direction: column;
+        gap: 35px;
+        padding: 15px 20px;
+        border-radius: 15px;
+
+        .fieldsetWithFeedback {
+            display: flex;
+            position: relative;
+            justify-content: center;
+        }
+
+        fieldset {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            padding-bottom: rem(10);
+            border: 2px var(--borderSeparate) solid;
+            border-radius: rem(15);
+            color: var(--fontColor);
+            @include heading-small;
+            line-height: normal;
+
+            legend {
+                margin-left: 9px;
+            }
+    
+            > input {
+                /* reset the field */
+                flex-grow: 1;
+                margin: 0 rem(15);
+                border: none;
+                outline: none;
+                color: inherit;
+                background-color: transparent;
+                @include body-medium;
+            }
+            
+            > button {
+                padding-right: rem(8);
+                color: inherit;
+                background-color: inherit;
+
+                > .eye {
+                    height: 1.5em;
+                    width: 1.5em;
+                }
+            }
+        }
+    }
+
+    > article {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: .75em;
+        padding-bottom: .75em;
+        @include heading-medium-bold;
+
+        > button {
+            padding: 15px 25px;
+            border-radius: 20px;
+        }
+
+        > p {
+            @include body-medium;
+
+            > a {
+                text-decoration: underline;
+    
+                &:hover {
+                    color: var(--buttonColor);
+                }
+            }
+        }
+    }
+}
+
+.conteneurTitre {
+    width: 100%;
+    display: flex;
+    position: relative;
+    flex-direction: column;
+    align-items: center;
+    gap: .75em;
+    margin-top: max(3vh, .5em);
+    margin-top: max(3svh, .5em);
+    @include heading-large-bold;
+
+    > h1 {
+        padding: .3em 1em;
+        border-radius: .5em;
+        text-align: center;
+        color: var(--fontColor);
+        background: var(--titleBackgroundColor);
+    }
+
+    .lienRetour {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        align-self: flex-start;
+        justify-content: center;
+        gap: .75em;
+        padding: .3em 1em;
+        border-radius: 1em;
+        background-color: var(--exitButton);
+        color: var(--fontColor);
+        @include body-medium;
+    
+        @include for-tablet-landscape-up {
+            position: absolute;
+            left: 0;
+        }
+    
+        > img {
+            width: 1.6em;
+        }
+    }
+}

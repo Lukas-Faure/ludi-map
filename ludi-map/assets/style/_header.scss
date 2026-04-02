@@ -1,0 +1,293 @@
+@use "_global" as *;
+
+$buttonHeight: rem(45);
+
+header {
+    display: flex;
+    position: fixed;
+    background-color: var(--backgroundColor);
+    top: 0;
+    z-index: 3;
+    flex-direction: row-reverse;
+    justify-content: flex-start;
+    align-items: center;
+    gap: rem(10);
+    height: $headerHeight;
+    width: 100%;
+    padding-inline: rem(20);
+    border-bottom: rem(1) solid var(--borderSeparate);
+    background-color: var(--backgroundColor);
+
+    input.drop-down {
+        display: none;
+        z-index: 5;
+
+        &:checked {
+            + label.drop-down > i::before {
+                content: "\f0d8";
+            }
+
+            ~ div.drop-down {
+                display: flex;
+                flex-direction: column;
+            }
+        }
+
+        @include for-hd-desktop-up {
+            &#themeButton ~ div.drop-down {
+                margin-top: calc(($headerHeight - $buttonHeight) / 2 + .5em);
+            }
+        }
+
+        &#account ~ div.drop-down {
+            margin-top: calc(1px + .5em);
+        }
+    }
+
+    label.drop-down {
+        cursor: pointer;
+    }
+
+    .drop-downContainer {
+        display: flex;
+        justify-content: center;
+    
+        div.drop-down {
+            display: none;
+
+            &:not(#theme > div.drop-down) {
+                position: absolute;
+                top: 100%;
+                border-radius: rem(10);
+                overflow: hidden;
+                white-space: nowrap;
+            }
+
+            @include for-hd-desktop-up {
+                position: absolute;
+                top: 100%;
+                border-radius: rem(10);
+                overflow: hidden;
+                white-space: nowrap;
+            }
+    
+            > button, a {
+                text-align: left;
+                color: var(--fontColor);
+            }
+    
+            > hr {
+                border: 0;
+                border-bottom: 1px solid var(--borderSeparate);
+            }
+        }
+    }
+
+    #burger-menu {
+        &:checked {
+            + label > i::before {
+                content: "\f00d";
+            }
+
+            ~ nav {
+                display: block;
+            }
+        }
+
+        + label {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: rem(50);
+            width: rem(50);
+            border-radius: 50%;
+            
+            > i {
+                font-size: rem(30);
+            }
+        }
+    }
+
+    a:not(header > a), button, nav label {
+        display: flex;
+        align-items: center;
+        height: $buttonHeight;
+        padding-inline: rem(20);
+
+        &:not(div.drop-down > *) {
+            border-radius: rem(10);
+        }
+    }
+
+    > a {
+        display: flex;
+        flex-direction: row;
+        justify-content: flex-start;
+        align-items: center;
+        gap: rem(10);
+        position: absolute;
+        left: rem(20);
+
+        > img {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: rem(0);
+            position: relative;
+            flex-shrink: 0;
+            height: rem(45);
+            border-radius: rem(5);
+        }
+
+        > p {
+            @include heading-small-bold;
+        }
+    }
+
+    #theme > label {
+        gap: .5em;
+    }
+
+    @media (max-width: rem(1199)) {
+        nav {
+            display: none;
+            position: absolute;
+            top: $headerHeight;
+            right: 0;
+            overflow-y: auto;
+            box-sizing: border-box;
+            max-height: calc(100vh - $headerHeight);
+            max-height: calc(100svh - $headerHeight);
+            width: rem(400);
+
+            > ul {
+                display: flex;
+                flex-direction: column;
+
+                > li {
+                    border-bottom: solid rem(1) var(--borderSeparate);
+
+                    &:has(~ #theme > input.drop-down:checked) {
+                        display: none;
+                    }
+
+                    &#theme {
+                        display: block;
+
+                        > input.drop-down:checked + label.drop-down {
+                            flex-direction: row-reverse;
+                            justify-content: flex-end;
+                            border-bottom: rem(1) solid var(--borderSeparate);
+
+                            > i::before {
+                                content: "\f0d9";
+                            }
+                        }
+                    }
+
+                    > a, label {
+                        border: 0;
+                        border-radius: 0 !important;
+                    }
+
+                    > label  {
+                        justify-content: space-between;
+                    
+                        > i.fas::before {
+                            content: "\f0da";
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    #account + label {
+        > div {
+            display: flex;
+            align-items: center;
+            gap: rem(15);
+
+            > svg {
+                width: rem(40);
+                height: rem(40);
+                border-radius: 50%;
+                color: var(--fontColor);
+                background-color: var(--backgroundColor);
+            }
+    
+            > div {
+                display: none;
+                flex-direction: column;
+                gap: rem(5);
+    
+                > p {
+                    @include label-small-bold;
+                }
+            }
+        }
+
+        > i {
+            display: none;
+        }
+    }
+
+    @include for-phone-only {
+        > nav {
+            width: 100%;
+            border-radius: 0;
+        }
+    }
+
+    @include for-hd-desktop-up {
+        justify-content: center;
+
+        > #burger-menu + label {
+            display: none;
+        }
+
+        > nav {
+            display: block;
+
+            > ul {
+                display: flex;
+                gap: rem(20);
+            }
+        }
+
+        > div {
+            position: absolute;
+            top: 0;
+            right: 0;
+
+            #account + label {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: rem(15);
+                min-width: rem(200);
+                height: rem(59);
+                padding-inline: rem(15);
+                background-color: var(--secondarybackgroundColor);
+                cursor: pointer;
+
+                > div > div {
+                    display: flex;
+                }
+
+                > i {
+                    display: block;
+                }
+            }
+        }
+
+        #theme {
+            position: absolute;
+        }
+    }
+
+    .needed_to_check{
+        position: relative;
+    }
+}

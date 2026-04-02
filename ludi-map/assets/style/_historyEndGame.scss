@@ -1,0 +1,237 @@
+@use "global" as *;
+
+.historyEndGame {
+    height: calc(100svh - $headerHeight - $footerHeight);
+    overflow: scroll;
+    padding: 0 min(8vw, rem(100));
+
+    .main {
+      padding: 25px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      align-items: center;
+      justify-content: flex-start;
+      align-self: stretch;
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .conteneur-image-texte {
+      display: flex;
+      flex-direction: row; 
+      align-items: flex-start;
+      gap: 20px; 
+      width: 100%;
+      justify-content: flex-start; 
+      max-width: 1300px; 
+      margin: 0 auto; 
+      padding: 0 15px; 
+      box-sizing: border-box; 
+      flex-grow: 1;
+    }
+    
+    .image {
+      border: 3px solid var(--borderSeparate);
+      border-radius: 15px;
+      width: 350px;
+      position: relative;
+      overflow: hidden;
+      text-align: center; 
+    }
+    
+    .image img {
+      width: 100%;
+      height: 350px;
+      object-fit: cover;
+    }
+    
+    .decouverte {
+      margin-top: 10px; 
+      font-size: 1rem;
+      color: var(--fontColor);
+      font-weight: bold;
+      text-align: center; 
+    }
+    
+    
+    strong {
+      font-weight: bold;
+    }
+    
+    .conteneur-du-texte {
+      background: var(--backgroundColor);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: flex-start;
+      justify-content: flex-start;
+      width: calc(100% - 370px); 
+      max-width: 800px; 
+      height: auto;
+      position: relative;
+      padding: 10px;
+      overflow: visible;
+      box-sizing: border-box; 
+    }
+  
+    .text {
+      color: var(--fontColor);
+      text-align: justify; 
+      @include heading-small;
+      position: relative;
+      width: 100%;
+      white-space: normal;
+      word-wrap: break-word; 
+    }
+  
+    .boutons {
+      display: flex;
+      flex-wrap: wrap;
+      flex-direction: row;
+      gap: 50px;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      position: fixed; 
+      bottom: 0; 
+      left: 0;
+      width: 100%; 
+      background: var(--secondaryBackgroundColor);
+      padding: 10px 0; 
+      z-index: 100;
+      box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1); 
+    }
+    
+    .label {
+      color: var(--fontColor);
+      text-align: center;
+      @include heading-large-bold;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  
+    .button {
+      padding: rem(15) rem(25);
+      border-radius: rem(20);
+    }
+
+    a {
+      color: var(--buttonColor);
+    }
+
+    a:hover {
+      color: var(--buttonHoverColor);
+      text-decoration: underline;
+    }
+    
+    @media (max-width: 768px) {
+      .conteneur-image-texte {
+        flex-direction: column; 
+        gap: 20px; 
+        padding: 0 10px; 
+      }
+  
+      .image {
+        max-width: 300px;
+        height: 300px;
+      }
+  
+      .conteneur-du-texte {
+        max-width: 100%;
+        width: 100%;
+        padding: 5px;
+        height: auto;
+      }
+  
+      .text {
+        width: 100%;
+      }
+    }
+
+    /* Style de la popUp et overlay */
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      display: none;
+      z-index: 9;
+    }
+    
+    .overlay.active {
+      display: block;
+    }
+    
+    .popUp {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: var(--backgroundColor);
+      color: var(--fontColor);
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      z-index: 10;
+      display: none;
+      text-align: justify;
+      max-width: 500px;
+    }
+    
+    .popUp.active {
+      display: block;
+    }
+    
+    .popUp h2 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 15px;
+      color: var(--fontColor);
+      text-align: center;
+    }
+    
+    .popUp p {
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--secondaryFontColor);
+      margin-bottom: 25px;
+    }
+    
+    .popup-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+    }
+    
+    .popup-buttons button {
+      padding: 10px 20px;
+      background-color: var(--buttonColor);
+      color: var(--fontColor);
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s ease, background-color 0.3s ease;
+    }
+    
+    .popup-buttons button:hover {
+      transform: scale(1.05); 
+    }
+    
+    .popup-buttons .lien-rejouer {
+      background-color: var(--confirmButton);
+    }
+    
+    .popup-buttons .lien-rejouer:hover {
+      background-color: var(--confirmButton); 
+      transform: scale(1.05); 
+    }
+  }
+  

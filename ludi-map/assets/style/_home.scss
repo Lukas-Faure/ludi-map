@@ -1,0 +1,124 @@
+@use "_global" as *;
+
+#home {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: calc(100svh - $headerHeight - $footerHeight);
+    overflow: hidden;
+        /* Contenu avec les boutons et le titre au centre */
+        > div {
+            position: absolute; /* Positionné au-dessus de la carte */
+            z-index: 2; /* Au-dessus de la carte */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: rem(50);
+
+            /* Titre centré */
+            > h1 {
+                position: relative;
+                z-index: 2;
+                @include display-large-bold;
+                //color: white;
+                text-shadow: 0 2px 5px rgba(0, 0, 0, 0.8);
+                background-color: var(--textBackgroundColorOnMap);
+                border-radius: .75em;
+                padding: .15em .3em;
+            }
+            > div {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                gap: 3.125rem;
+                /* Boutons centrés et stylisés */
+                > a {
+                    display: flex;
+                    flex-direction: column;
+                    justify-content: center;
+                    align-items: center;
+                    height: 4.5em;
+                    width: 4.5em;
+                    border-radius: 50%;
+                    @include display-small-bold;
+                    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+                }
+            }
+        }
+        #map{
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            height: 100%;
+            width: 100%;
+        }
+}
+
+    #popupCookie {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background-color: #00000050;
+        z-index: 99;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    #card {
+        width: rem(300*2);
+        height: rem(220*2);
+        background-color: var(--backgroundColor);
+        border-radius: 1em;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 20px 30px;
+        gap: 13px;
+        position: absolute;
+        overflow: hidden;
+        z-index: 100;
+        a {
+            color: var(--buttonColor);
+        }
+        .button {
+            padding: rem(15) rem(25);
+            border-radius: rem(20);
+            background-color: var(--confirmButton);
+        }
+    }
+
+    #cookieSvg {
+        width: rem(50*2);
+    }
+
+    #cookieSvg g path {
+        fill: var(--fontColor);
+    }
+
+    .cookieHeading {
+        @include display-small-bold;
+        color: var(--fontColor);
+    }
+
+    .cookieDescription {
+        text-align: center;
+        @include body-medium;
+        color: var(--fontColor);
+    }
+
+    .cookieDescription a {
+        --tw-text-opacity: 1;
+        color: var(--fontColor);
+    }
+
+    .cookieDescription a:hover {
+        -webkit-text-decoration-line: underline;
+        text-decoration-line: underline;
+    }
+

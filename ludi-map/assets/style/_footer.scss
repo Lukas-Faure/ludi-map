@@ -1,0 +1,44 @@
+@use "_global" as *;
+
+footer {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: rem(2);
+    height: auto;
+    width: 100%;
+    padding: rem(20) rem(30); 
+    background-color: var(--secondarybackgroundColor);
+    text-align: center; 
+
+    p {
+        margin: 0;
+        font-size: rem(14);
+        color: var(--primaryTextColor); 
+    }
+
+    ul {
+        list-style: none; 
+        padding: 0;
+        margin: rem(5) 0; 
+        display: flex;
+        flex-wrap: wrap;
+        gap: rem(10); 
+    }
+
+    li {
+        margin: 0;
+        font-size: rem(14);
+    }
+
+    a {
+        color: var(--primaryLinkColor); 
+        text-decoration: none;
+        font-weight: bold;
+
+        &:hover {
+            text-decoration: underline;
+        }
+    }
+}

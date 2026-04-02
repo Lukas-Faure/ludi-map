@@ -1,0 +1,118 @@
+@use "global.scss" as *;
+
+.monumentList {
+    height: calc(100svh - $headerHeight - $footerHeight);
+    overflow: scroll;
+    padding: 0 min(8vw, rem(100));
+
+    .liste-lieux {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 2em;
+        margin: auto;
+        margin-top: 25px;
+        margin-bottom: 3em;
+
+        > form {
+            width: 45%;
+        }
+    }
+
+    .texte {
+        color: var(--fontColor);
+        @include body-medium;
+        text-align: justify;
+    }
+
+    .texte-bold {
+        color: var(--secondaryFontColor);
+        @include body-medium;
+        font-weight: bold;
+    }
+
+    
+    .monument {
+        background: var(--secondarybackgroundColor);
+        border-radius: 30px;
+        border-style: solid;
+        border-color: var(--borderSeparate);
+        border-width: 3px;
+        position: relative;
+        width: 100%;
+        overflow: hidden;
+        padding: 1em;
+        display: flex;
+        flex-direction: row;
+    }
+
+    h2 {
+        @include heading-small-bold;
+        color: var(--fontColor);
+    }
+    
+    .progress-container {
+        width: 100%;
+        border: 1px solid var(--backgroundColor);
+        border-radius: .8em;
+    }
+
+    
+    @keyframes animate-progress-bar {
+        0% {
+            width: 1%;
+        }
+        100% {
+            width: 100%
+        }
+        
+    }
+
+    .progress-bar {
+        height: 1.5em;
+        background-color: var(--fontColor);
+        color: var(--backgroundColor);
+        border-radius: .7em;
+        animation: .7s ease-out 0s 1 animate-progress-bar;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+    }
+
+    .image {
+        display: flex;
+        width: 15em;
+        height: 15em;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        flex-shrink: 0;
+        align-self: stretch;
+        position: relative;
+
+        border-radius: 15px;
+        border: 3px solid var(--borderSeparate);
+        background: var(--secondarybackgroundColor);
+    }
+
+    .texte-container{
+        background: var(--secondarybackgroundColor);
+        position: relative;
+        overflow: hidden;
+        padding: 1em;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        text-align: justify;
+        width: 100%;
+        margin-left: 1em;
+    }
+
+    .aucun-lieu{
+        color: var(--fontColor);
+        @include body-medium;
+        text-align: center;
+        margin-top: 2em;
+    }
+}

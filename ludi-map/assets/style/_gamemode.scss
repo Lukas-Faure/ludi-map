@@ -1,0 +1,58 @@
+@use "_global" as *;
+
+main#gamemode {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100svh - $headerHeight);
+    padding: 0 min(8vw, rem(100));
+    background-size: cover;
+
+    .conteneur {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        column-gap: max(15vw, 2em);
+        row-gap: 1.5em;
+        gap: 10em;
+        flex-grow: 1;
+        margin: max(5vh, .75em) max(4vw, .5em);
+        margin: max(5svh, .75em) max(4vw, .5em);
+        @include for-phone-only {
+            margin-left: 0;
+            margin-right: 0;
+        }
+        @include display-medium-bold;
+
+        > div {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            gap: .8em;
+
+            > h2 {
+                padding: .2em 0;
+                border-radius: .5em;
+                text-align: center;
+                background: var(--titleBackgroundColor);
+            }
+
+            .conteneurBoutons {
+                display: flex;
+                flex-direction: column;
+                gap: .8em;
+
+                > a {
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    height: 25vh;
+                    height: 25svh;
+                    padding: 0 1em;
+                    border: .1em solid var(--borderSeparate);
+                    border-radius: .5em;
+                    text-align: center;
+                }
+            }
+        }
+    }
+}

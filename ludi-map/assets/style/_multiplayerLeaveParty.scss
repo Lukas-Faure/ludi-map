@@ -1,0 +1,98 @@
+@use "_global" as *;
+
+.quitter-salon-confirmation,
+.quitter-salon-confirmation * {
+  box-sizing: border-box;
+}
+.quitter-salon-confirmation {
+  background: #ffffff;
+  border-radius: 25px;
+  border-style: solid;
+  border-color: #000000;
+  border-width: 2px;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  align-items: center;
+  justify-content: flex-start;
+  position: relative;
+  overflow: hidden;
+
+    .titre {
+    color: #000000;
+    text-align: center;
+    font-family: var(
+        --heading-x-small-bold-font-family,
+        "OpenSans-Bold",
+        sans-serif
+    );
+    font-size: var(--heading-x-small-bold-font-size, 26px);
+    line-height: var(--heading-x-small-bold-line-height, 120%);
+    font-weight: var(--heading-x-small-bold-font-weight, 700);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    }
+    .boutons {
+    display: flex;
+    flex-direction: row;
+    gap: 25px;
+    align-items: flex-start;
+    justify-content: flex-start;
+    flex-shrink: 0;
+    position: relative;
+    }
+    .bouton-non {
+    background: #d9d9d9;
+    border-radius: 15px;
+    padding: 5px 15px 5px 15px;
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    position: relative;
+    overflow: hidden;
+    }
+    .icone {
+    border-radius: 999px;
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    align-items: center;
+    justify-content: flex-start;
+    flex-shrink: 0;
+    width: 30px;
+    height: 30px;
+    position: relative;
+    overflow: visible;
+    }
+    .texte {
+    color: #000000;
+    text-align: center;
+    font-family: var(--body-large-font-family, "OpenSans-Regular", sans-serif);
+    font-size: var(--body-large-font-size, 24px);
+    line-height: var(--body-large-line-height, 180%);
+    font-weight: var(--body-large-font-weight, 400);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    }
+    .icone2 {
+    border-radius: 999px;
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    align-items: center;
+    justify-content: flex-start;
+    flex-shrink: 0;
+    width: 30px;
+    height: 30px;
+    position: relative;
+    overflow: visible;
+    }
+}

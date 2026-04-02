@@ -1,0 +1,108 @@
+@use "global" as *;
+
+main.accountStats {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: calc(100svh - $headerHeight);
+  padding: 0 min(8vw, rem(100));
+  padding-bottom: 1em;
+
+  #name-container {
+    width: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1em;
+    padding: 1em;
+  }
+
+  #profile-picture {
+    background-color: var(--secondarybackgroundColor);
+    border-radius: 4em;
+    height: 8em;
+    width: 8em;
+  }
+
+  h1 {
+    @include heading-large-bold;
+  }
+
+  h2 {
+    @include heading-small-bold;
+    margin-bottom: .5em;
+  }
+
+  #level {
+    margin: auto;
+    margin-bottom: 1em;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--secondarybackgroundColor);
+    color: var(--fontColor);
+    border-radius: 4em;
+    stroke-linecap: round;
+  }
+
+  #level svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+
+  #level h3 {
+    @include heading-small;
+    margin: .2em
+  }
+
+  #level p {
+    @include label-large;
+  }
+
+  hr {
+    width: 80%;
+    margin-inline: auto;
+    margin-block: 1em;
+    border: 1px solid var(--borderSeparate);
+    border-radius: 1px;
+  }
+
+  #stats {
+    border: 1px solid var(--borderSeparate);
+    border-radius: 2em;
+    padding: 2em;
+    width: 50%;
+  }
+  
+  #stats table {
+    width: 100%;
+  }
+
+  #stats th {
+    text-align: start;
+  }
+
+
+  #stats .value {
+    @include heading-small-bold;
+  }
+
+  #stats .unit {
+    @include body-medium;
+  }
+
+  .ldBar {
+    stroke-linecap: round;
+    position: relative;
+  }
+
+  .ldBar-label {
+    display: none;
+  }
+
+}
